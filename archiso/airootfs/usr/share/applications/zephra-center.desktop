@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Zephra Center
+Name[de]=Zephra Center
+GenericName=System management
+GenericName[de]=Systemverwaltung
+Comment=Manage updates, power profiles, drivers and system tools
+Comment[de]=Updates, Energieprofile, Treiber und Systemwerkzeuge verwalten
+Exec=/usr/local/bin/zephra-center
+Icon=zephra
+Terminal=false
+Categories=System;
+StartupNotify=true

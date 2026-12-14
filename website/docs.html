@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0c10">
+  <meta name="description" content="ZephraOS documentation: system overview, desktop choices, installation, optional software, and building from source.">
+  <link rel="canonical" href="https://zephtor.org/docs.html">
+  <link rel="icon" href="assets/zephra-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <title>Documentation — ZephraOS</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="topline"><div class="wrap topline-inner"><span class="status-dot" aria-hidden="true"></span><span>Arch-based operating system by Zephtor</span><a href="#about">About ZephraOS <span aria-hidden="true">↗</span></a></div></div>
+  <header class="site-header"><div class="wrap nav-shell">
+    <a class="wordmark" href="index.html" aria-label="ZephraOS home"><img src="assets/zephra-mark.svg" alt="" width="34" height="34"><span>Zephra<span class="wordmark-os">OS</span></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">Open navigation</span><span class="menu-lines" aria-hidden="true"></span></button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation"><a href="index.html">Overview</a><a href="docs.html" aria-current="page">Documentation</a><a href="download.html">Downloads</a><a class="nav-cta" href="download.html">Get ZephraOS <span aria-hidden="true">↗</span></a></nav>
+  </div></header>
+  <main id="main">
+    <section class="page-hero wrap docs-hero"><p class="eyebrow"><span class="eyebrow-rule"></span> Documentation</p><h1>ZephraOS<br><span class="accent-text">user guide.</span></h1><p class="page-lede">System details, installation steps, desktop choices, and build instructions.</p></section>
+    <div class="wrap docs-layout">
+      <aside class="docs-sidebar" aria-label="On this page"><span class="footer-label">CONTENTS</span><a href="#about">About</a><a href="#desktops">Desktops</a><a href="#install">Installation</a><a href="#software">Software profiles</a><a href="#build">Build from source</a></aside>
+      <article class="docs-content">
+        <section class="doc-section" id="about">
+          <p class="eyebrow">01 / About</p><h2>What is ZephraOS?</h2>
+          <p>ZephraOS is an Arch-based operating system maintained by Zephtor. The live ISO and installer are based on the CachyOS Live ISO project, while installed systems use Arch Linux repositories.</p>
+          <p>ZephraOS is an independent fork. It is not an official release of Arch Linux or CachyOS, and it is not affiliated with either project.</p>
+        </section>
+        <section class="doc-section" id="desktops">
+          <p class="eyebrow">02 / Desktop environments</p><h2>Choose your desktop</h2>
+          <p>Select one desktop environment in the installer. Available choices are KDE Plasma, GNOME, Xfce, Cinnamon, MATE, and LXQt.</p>
+          <div class="docs-images">
+            <figure><img src="assets/pictures/KDE-Desktop.png" alt="KDE Plasma desktop screenshot" width="1920" height="1080" loading="lazy"><figcaption>KDE Plasma</figcaption></figure>
+            <figure><img src="assets/pictures/GNOME-Desktop.png" alt="GNOME desktop screenshot" width="1600" height="998" loading="lazy"><figcaption>GNOME</figcaption></figure>
+          </div>
+        </section>
+        <section class="doc-section" id="install">
+          <p class="eyebrow">03 / Installation</p><h2>Install ZephraOS</h2>
+          <figure class="docs-installer"><img src="assets/pictures/installer.png" alt="ZephraOS Calamares installer welcome screen" width="1920" height="1005" loading="lazy"><figcaption>Calamares installer in the ZephraOS live environment</figcaption></figure>
+          <ol class="step-list">
+            <li><span class="step-number">01</span><div><strong>Download and verify the ISO</strong><p>Get the current ZephraOS image from the <a href="download.html">downloads page</a> and check its published SHA-256 checksum.</p></div></li>
+            <li><span class="step-number">02</span><div><strong>Create a bootable USB</strong><p>Use an image-writing tool. Writing the ISO erases the selected USB drive.</p></div></li>
+            <li><span class="step-number">03</span><div><strong>Boot and try the live system</strong><p>Use your computer’s boot menu to start from USB. Check hardware before installing.</p></div></li>
+            <li><span class="step-number">04</span><div><strong>Run the installer</strong><p>Select language, disk layout, desktop environment, software, and user details in Calamares.</p></div></li>
+          </ol>
+          <p>Back up important files first. Disk partitioning and installation can erase data. An internet connection is required to fetch selected packages during installation.</p>
+        </section>
+        <section class="doc-section" id="software">
+          <p class="eyebrow">04 / Optional software</p><h2>Choose apps for this device</h2>
+          <p>Device profiles preselect apps; you can uncheck any item before installing.</p>
+          <div class="profile-list profile-list-docs">
+            <div><span class="profile-name">Server</span><span>OpenSSH · NGINX · Docker · Tailscale</span></div>
+            <div><span class="profile-name">Gaming</span><span>Steam · Lutris · Discord · MangoHud · GameMode</span></div>
+            <div><span class="profile-name">Business</span><span>LibreOffice · Thunderbird · KeePassXC</span></div>
+          </div>
+          <p>The optional software step offers Flatpak with Bazaar, VLC, and GIMP. Server selections do not configure firewall rules or application settings. Tailscale’s service is enabled, but you must connect the device yourself by running <code>tailscale up</code>.</p>
+        </section>
+        <section class="doc-section doc-last" id="build">
+          <p class="eyebrow">05 / Build from source</p><h2>Build the ISO</h2>
+          <p>On Arch Linux, install the build dependencies, then run the build script from the repository root:</p>
+          <div class="code-card"><div class="code-card-head"><span>BUILD COMMANDS</span><button class="copy-button" type="button" data-copy="sudo pacman -S archiso mkinitcpio-archiso git squashfs-tools grub devtools pacman-contrib&#10;./buildiso.sh -p desktop -v -w">Copy commands</button></div><pre><code>sudo pacman -S archiso mkinitcpio-archiso git squashfs-tools grub devtools pacman-contrib
+
+./buildiso.sh -p desktop -v -w</code></pre><div class="code-card-foot"><span>The build script requests sudo access as required.</span><a href="https://github.com/CachyOS/CachyOS-Live-ISO">Upstream source <span aria-hidden="true">↗</span></a></div></div>
+          <p>The ISO and package list are written to <code>out/desktop/</code>. Allow enough free disk space for the build and generated image.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-main">
+    <div class="footer-brand"><a class="wordmark" href="index.html"><img src="assets/zephra-mark.svg" alt="" width="30" height="30"><span>Zephra<span class="wordmark-os">OS</span></span></a><p>An Arch-based operating system by Zephtor.</p></div>
+    <div class="footer-links"><div><span class="footer-label">Explore</span><a href="download.html">Downloads</a><a href="docs.html">Documentation</a></div><div><span class="footer-label">Source</span><a href="https://github.com/CachyOS/CachyOS-Live-ISO">CachyOS Live ISO <span aria-hidden="true">↗</span></a><a href="https://github.com/Zephtor/ZephraZT">Zephtor <span aria-hidden="true">↗</span></a></div></div>
+  </div><div class="wrap footer-bottom"><span>© <span data-year>2026</span> Zephtor.</span><span>ZephraOS is an independent fork and is not an official Arch Linux or CachyOS release.</span></div></footer>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install ZephraOS
+Comment=Install ZephraOS on this computer
+Exec=/usr/local/bin/zephra-installer
+Icon=zephra
+Terminal=false
+Categories=System;
+StartupNotify=true

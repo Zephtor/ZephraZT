@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="86" viewBox="0 0 256 86">
+  <rect x="7" y="9" width="68" height="68" rx="18" fill="#e7e8ee"/>
+  <svg x="11" y="13" width="60" height="60" viewBox="0 0 512 512">
+    <defs>
+      <mask id="watermark-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+        <rect width="512" height="512" fill="white"/>
+        <g fill="black">
+          <circle cx="74" cy="68" r="21"/>
+          <circle cx="422" cy="424" r="21"/>
+          <circle cx="72" cy="424" r="21"/>
+          <circle cx="422" cy="70" r="21"/>
+        </g>
+      </mask>
+    </defs>
+    <g mask="url(#watermark-holes)">
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M74 68 L304 166 L333 96" stroke="#ff1010" stroke-width="42"/>
+        <path d="M422 424 L192 326 L163 396" stroke="#ff1010" stroke-width="42"/>
+        <path d="M72 424 L166 190 L100 164" stroke="#34364f" stroke-width="42"/>
+        <path d="M422 70 L326 306 L394 328" stroke="#34364f" stroke-width="42"/>
+      </g>
+      <g fill="none" stroke-width="21">
+        <circle cx="74" cy="68" r="32" stroke="#ff1010"/>
+        <circle cx="422" cy="424" r="32" stroke="#ff1010"/>
+        <circle cx="72" cy="424" r="32" stroke="#34364f"/>
+        <circle cx="422" cy="70" r="32" stroke="#34364f"/>
+      </g>
+      <g fill="#34364f">
+        <rect x="181" y="50" width="116" height="46" rx="12" transform="rotate(22 239 73)"/>
+        <rect x="199" y="388" width="116" height="46" rx="12" transform="rotate(22 257 411)"/>
+      </g>
+      <g fill="#ff1010">
+        <rect x="20" y="237" width="112" height="46" rx="12" transform="rotate(-68 76 260)"/>
+        <rect x="378" y="217" width="112" height="46" rx="12" transform="rotate(-68 434 240)"/>
+      </g>
+    </g>
+  </svg>
+  <text x="89" y="55" fill="#f4f4f6" font-family="Noto Sans, sans-serif" font-size="30" font-weight="600">ZephraOS</text>
+  <rect x="90" y="66" width="112" height="3" rx="1.5" fill="#ff1010"/>
+</svg>

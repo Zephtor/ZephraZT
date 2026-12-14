@@ -1,0 +1,18 @@
+function test_description() {
+    cat << EOF
+Boot ZephraOS and verify that the graphical installer opens.
+EOF
+}
+
+function test_launch_calamares() {
+    qt_wait_for_text "$FUNCNAME" "$text_calamares_welcome" 120 5
+    qt_screenshot_ppm "$FUNCNAME"
+}
+
+function test_install_calamares() {
+    test_launch_calamares
+    qt_poweroff_vm
+}
+
+test_description
+ 

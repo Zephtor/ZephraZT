@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ZephraOS Installer
+Comment=Install ZephraOS on this computer
+Exec=/usr/local/bin/zephra-installer
+Icon=zephra
+Terminal=false
+NoDisplay=true
+OnlyShowIn=KDE;
+X-KDE-autostart-after=panel
+StartupNotify=true

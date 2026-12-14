@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">ZephraOS mark</title>
+  <defs>
+    <mask id="eyelet-holes" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <g fill="#000">
+        <circle cx="74" cy="68" r="21"/>
+        <circle cx="422" cy="424" r="21"/>
+        <circle cx="72" cy="424" r="21"/>
+        <circle cx="422" cy="70" r="21"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#eyelet-holes)">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="42">
+      <path d="M74 68 304 166 333 96" stroke="#ff1010"/>
+      <path d="m422 424-230-98-29 70" stroke="#ff1010"/>
+      <path d="m72 424 94-234-66-26" stroke="#34364f"/>
+      <path d="m422 70-96 236 68 22" stroke="#34364f"/>
+    </g>
+    <g fill="none" stroke-width="21">
+      <circle cx="74" cy="68" r="32" stroke="#ff1010"/>
+      <circle cx="422" cy="424" r="32" stroke="#ff1010"/>
+      <circle cx="72" cy="424" r="32" stroke="#34364f"/>
+      <circle cx="422" cy="70" r="32" stroke="#34364f"/>
+    </g>
+    <g fill="#34364f">
+      <rect x="181" y="50" width="116" height="46" rx="12" transform="rotate(22 239 73)"/>
+      <rect x="199" y="388" width="116" height="46" rx="12" transform="rotate(22 257 411)"/>
+    </g>
+    <g fill="#ff1010">
+      <rect x="20" y="237" width="112" height="46" rx="12" transform="rotate(-68 76 260)"/>
+      <rect x="378" y="217" width="112" height="46" rx="12" transform="rotate(-68 434 240)"/>
+    </g>
+  </g>
+</svg>

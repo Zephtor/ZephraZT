@@ -1,0 +1,37 @@
+---
+componentName: zephra
+welcomeStyleCalamares: false
+windowExpanding: normal
+windowSize: 1060px,720px
+windowPlacement: center
+sidebar: widget
+navigation: widget
+strings:
+  productName: ZephraOS
+  shortProductName: ZephraOS
+  version: Rolling
+  shortVersion: Rolling
+  versionedName: ZephraOS Rolling
+  shortVersionedName: ZephraOS
+  bootloaderEntryName: ZephraOS
+  productUrl: ""
+  supportUrl: ""
+  knownIssuesUrl: ""
+  releaseNotesUrl: ""
+  donateUrl: ""
+images:
+  productIcon: zephra.svg
+  productLogo: zephra.svg
+  productWelcome: zephra.svg
+  productWallpaper: installer-background.svg
+style:
+  SidebarBackground: "#101116"
+  SidebarText: "#d9d9df"
+  SidebarBackgroundCurrent: "#ff1010"
+  SidebarTextCurrent: "#ffffff"
+slideshow: show.qml
+slideshowAPI: 2
+uploadServer:
+  type: none
+  url: ""
+  sizeLimit: -1

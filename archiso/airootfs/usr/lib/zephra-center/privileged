@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+PATH=/usr/bin:/usr/sbin
+export PATH
+
+if [ "$#" -ne 1 ]; then
+    printf 'Expected one Zephra Center action.\n' >&2
+    exit 64
+fi
+
+case "$1" in
+    update-system)
+        exec /usr/bin/pacman -Syu --noconfirm
+        ;;
+    clean-cache)
+        exec /usr/bin/paccache -r
+        ;;
+    show-errors)
+        exec /usr/bin/journalctl --no-pager -b -p err -n 120
+        ;;
+    install-intel-vulkan)
+        if ! /usr/bin/lspci -nn | grep -Ei 'VGA compatible controller|3D controller|Display controller' | grep -qi Intel; then
+            printf 'No Intel graphics controller was detected; refusing this driver action.\n' >&2
+            exit 65
+        fi
+        exec /usr/bin/pacman -S --needed --noconfirm vulkan-intel
+        ;;
+    install-amd-vulkan)
+        if ! /usr/bin/lspci -nn | grep -Ei 'VGA compatible controller|3D controller|Display controller' | grep -Eqi 'AMD|Advanced Micro Devices'; then
+            printf 'No AMD graphics controller was detected; refusing this driver action.\n' >&2
+            exit 65
+        fi
+        exec /usr/bin/pacman -S --needed --noconfirm vulkan-radeon
+        ;;
+    *)
+        printf 'Unknown Zephra Center action: %s\n' "$1" >&2
+        exit 64
+        ;;
+esac
